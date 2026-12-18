@@ -1,36 +1,29 @@
 name: PR
-
-on:
-  pull_request:
-
 env:
   MOON_DEBUG: 'true'
   PROTO_DEBUG: 'true'
-
 jobs:
   ci:
-    name: 'CI'
-    runs-on: 'ubuntu-latest'
+    name: CI
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
-        with:
-          fetch-depth: 0
-
-      - name: Setup Toolchain
-        uses: moonrepo/setup-toolchain@3927d571963592235146e8e0b5261206954796a2 # v0
-        with:
-          auto-install: true
-
-      - name: CI
-        run: moon ci --color
-
-      - name: Report action outcome to PR
-        uses: moonrepo/run-report-action@0e591adc3fbc65a5c9b2f4738368f378c2efaa79 # v1
-        if: success() || failure()
-        with:
-          access-token: ${{ secrets.PR_GITHUB_TOKEN }}
-
-      - name: Collect/retrospect on Moon's CI Summaries
-        uses: 0xar-ds/moon-ci-retrospect@5094e547420fb36069afd47ce0610ad89cf4d8f2 # v1.1
-        if: success() || failure()
+    - name: Checkout
+      uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      with:
+        fetch-depth: 0
+    - name: Setup Toolchain
+      uses: moonrepo/setup-toolchain@3927d571963592235146e8e0b5261206954796a2
+      with:
+        auto-install: true
+    - name: CI
+      run: moon ci --color
+    - name: Report action outcome to PR
+      uses: moonrepo/run-report-action@0e591adc3fbc65a5c9b2f4738368f378c2efaa79
+      if: success() || failure()
+      with:
+        access-token: ${{ secrets.PR_GITHUB_TOKEN }}
+    - name: Collect/retrospect on Moon's CI Summaries
+      uses: 0xar-ds/moon-ci-retrospect@5094e547420fb36069afd47ce0610ad89cf4d8f2
+      if: success() || failure()
+'on':
+  workflow_dispatch: null
